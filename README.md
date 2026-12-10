@@ -1,6 +1,8 @@
 # latticelatch
 
 [![CI](https://github.com/sektronium/latticelatch/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/sektronium/latticelatch/actions/workflows/ci.yml)
+[![crates.io](https://img.shields.io/crates/v/latticelatch.svg)](https://crates.io/crates/latticelatch)
+[![docs.rs](https://docs.rs/latticelatch/badge.svg)](https://docs.rs/latticelatch)
 [![Release v0.1.0](https://img.shields.io/github/v/release/sektronium/latticelatch?label=release)](https://github.com/sektronium/latticelatch/releases/tag/v0.1.0)
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](LICENSE-MIT)
 [![MSRV: Rust 1.88](https://img.shields.io/badge/MSRV-Rust%201.88-orange.svg)](Cargo.toml)
