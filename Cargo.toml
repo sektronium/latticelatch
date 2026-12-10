@@ -1,0 +1,21 @@
+[package]
+name = "latticelatch"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.88"
+license = "MIT OR Apache-2.0"
+authors = ["João Víctor Oliveira Santos <sektronium>"]
+repository = "https://github.com/sektronium/latticelatch"
+description = "Fail-closed monotonic policy lattice evaluator with structured diagnostics (no_std, 0 deps, 0 unsafe, Kani-verified)"
+keywords = ["policy", "lattice", "security", "fail-closed", "no-std"]
+categories = ["no-std", "algorithms", "authentication"]
+
+[dependencies]
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(kani)'] }
+
+[lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
