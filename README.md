@@ -9,21 +9,32 @@
 [![no_std](https://img.shields.io/badge/no__std-alloc-informational.svg)](src/lib.rs)
 [![Unsafe: Forbidden](https://img.shields.io/badge/unsafe-forbid-brightgreen.svg)](src/lib.rs)
 
-**Fail-closed, monotonic policy lattice evaluator with structured diagnostics for Rust — `#![no_std]` (`alloc`), zero external dependencies, `#![forbid(unsafe_code)]`, and Kani-verified lattice laws.**
+**Fail-closed, monotonic policy lattice evaluator with structured diagnostics for Rust — `#![no_std]` (`alloc`), zero external dependencies, and `#![forbid(unsafe_code)]`.** Composition is the lattice **join** (supremum/maximum under `Allow < RequireApproval < Deny`), covered by exhaustive tests over all 9/9 pairs and 27/27 triples of the 3-value `Decision` enum; 3 optional Kani harnesses check the same 9–27 combinations symbolically and add no coverage beyond that enumeration.
+
+Composition is `Decision::join`; `Decision::meet` remains only as a `#[deprecated]` alias with identical behaviour (it always computed the join/supremum, never the meet) and should not be used in new code.
 
 Part of the `latch` infrastructure-first primitive family alongside [`netlatch`](https://github.com/sektronium/netlatch) and [`jsonlatch`](https://github.com/sektronium/jsonlatch). Designed for runtime policy gates, CI/CD verification, and deterministic feedback loops in automated policy synthesis.
 
 ---
 
 ## Verification scoreboard (`2026-12-10`)
+> **Sandbox divergence (2026-12-11, unpublished).** This tree carries local
+> sandbox corrections that are **not** in the published `v0.1.0` crates.io
+> release and have not been committed, pushed, or published; the commit each
+> published `0.1.0` artifact was built from is not recorded in this repo.
+> Sandbox change: `meet` renamed to `join` with `meet` as a deprecated alias; the published `0.1.0` exposes only `meet`. Kani/Miri/`cargo-deny` figures below are historical local runs
+> (2026-12-10), not CI gates proven on a runner; any CI job prepared for
+> them is likewise not proven on a runner.
+
 
 | Layer | Evidence & Command | Measured Result |
 | --- | --- | --- |
-| **Symbolic model checking (Lattice laws)** | `cargo kani` (commutativity, idempotence, associativity, identity, absorption, monotonicity) | **3/3 VERIFIED** (`0/48`, `0/17`, `0/18` CBMC checks failed) |
-| **Unit & doctests** | `cargo test` | **5/5 passed** (`4` unit + `1` doctest) |
-| **Memory / UB** | `cargo +nightly miri test --lib` | **4/4 passed** (`0.44s`; zero UB) |
+| **Exhaustive enumeration (join laws)** | `cargo test` (`join_exhaustive_table_and_laws`: 3×3 table = max 9/9, associativity 27/27, commutativity/monotonicity 9/9, idempotence/identity/absorbing-`Deny` 3/3) | **9/9 pairs, 27/27 triples** |
+| **Symbolic model checking (same join laws)** | `cargo kani` — 3 harnesses over the same 9–27 combinations of the 3-value enum; no coverage beyond the exhaustive tests above | Historical local run: **3/3 VERIFIED** on 2026-12-10 (`0/48`, `0/17`, `0/18` CBMC checks failed); not a CI gate proven on a runner |
+| **Unit & doctests** | `cargo test` | **6/6 passed** (`5` unit + `1` doctest) |
+| **Memory / UB** | `cargo +nightly miri test --lib` | Historical local run: **4/4 passed** (`0.44s`; zero UB); not CI-proven on a runner |
 | **Compiler & lint discipline** | `cargo clippy --all-targets -- -D warnings` & `RUSTDOCFLAGS="-D warnings" cargo doc --no-deps` | `#![no_std]`, `#![forbid(unsafe_code)]`, `unwrap`/`expect`/`panic` denied, `0` warnings |
-| **Supply-chain audit** | `cargo deny check` | `advisories ok, bans ok, licenses ok, sources ok` (`0` external deps) |
+| **Supply-chain audit** | `cargo deny check` | Historical local run: `advisories ok, bans ok, licenses ok, sources ok` (`0` external deps); not a CI gate proven on a runner |
 
 ---
 
@@ -55,7 +66,7 @@ assert_eq!(eval.violations().len(), 2);
 | Document | Contents |
 | --- | --- |
 | [`docs/THREAT_MODEL.md`](docs/THREAT_MODEL.md) | Threat mapping (policy relaxation, empty-policy fail-open, silent drops) |
-| [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md) | Kani/CBMC lattice proofs, Miri, and verification commands |
+| [`docs/SCOREBOARD.md`](docs/SCOREBOARD.md) | Exhaustive join-law tests, Kani/CBMC harnesses (same 9–27 combinations), Miri, and verification commands |
 | [`docs/LIMITS.md`](docs/LIMITS.md) | Explicit technical limits, non-goals, and trade-offs |
 | [`ROADMAP.md`](ROADMAP.md) | Path from `v0.1.0` to `v1.0.0` SemVer freeze |
 | [`CHANGELOG.md`](CHANGELOG.md) | Release history |

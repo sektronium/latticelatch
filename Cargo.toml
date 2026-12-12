@@ -1,12 +1,12 @@
 [package]
 name = "latticelatch"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 rust-version = "1.88"
 license = "MIT OR Apache-2.0"
 authors = ["João Víctor Oliveira Santos <sektronium>"]
 repository = "https://github.com/sektronium/latticelatch"
-description = "Fail-closed monotonic policy lattice evaluator with structured diagnostics (no_std, 0 deps, 0 unsafe, Kani-verified)"
+description = "Fail-closed monotonic policy lattice evaluator with structured diagnostics (no_std, 0 deps, 0 unsafe, exhaustively tested join)"
 keywords = ["policy", "lattice", "security", "fail-closed", "no-std"]
 categories = ["no-std", "algorithms", "authentication"]
 
